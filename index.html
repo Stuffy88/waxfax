@@ -128,7 +128,7 @@
         list.replaceChildren();
         count.textContent = comments.length ? `${comments.length} ${comments.length === 1 ? 'comment' : 'comments'}` : 'Join the conversation';
         if (!comments.length) {
-          const empty = document.createElement('p'); empty.className = 'empty'; empty.textContent = 'Be the first to leave a comment.'; list.append(empty); return;
+          const empty = document.createElement('p'); empty.className = 'empty'; list.append(empty); return;
         }
         [...comments].reverse().forEach((item) => {
           const article = document.createElement('article'); article.className = 'comment';
