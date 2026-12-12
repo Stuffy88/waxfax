@@ -89,7 +89,7 @@
         <img class="waxfax" src="Assets/Waxfax.jpeg" alt="Waxfax music crossword logo">
         <p>Choose your music streaming platform</p>
       </section>
-      <nav class="platforms" aria-label="Choose a music crossword">
+      <nav class="platforms" aria-label="Choose a music streaming platform">
         <a class="platform" href="Apple/apple_xmas.html" target="_blank" rel="noopener noreferrer" aria-label="Play the Apple Music crossword">
           <span class="logo-frame apple"><img src="Assets/Apple_logo.png" alt="Apple logo"></span>
         </a>
@@ -103,53 +103,7 @@
           <span class="logo-frame youtube"><img src="Assets/YouTube_icon.png" alt="YouTube logo"></span>
         </a>
       </nav>
-      <section class="comments" aria-labelledby="comments-title">
-        <div class="comments-head"><h2 id="comments-title">Comments</h2><span class="count" id="comment-count">Join the conversation</span></div>
-        <form class="comment-form" id="comment-form">
-          <label class="sr-only" for="comment-name">Your name</label>
-          <input type="text" id="comment-name" name="name" maxlength="100" autocomplete="name" placeholder="Your name" required>
-          <label class="sr-only" for="comment-message">Your comment</label>
-          <textarea id="comment-message" name="message" maxlength="500" placeholder="Share a thought, a favorite song, or a crossword tip…" aria-label="Your comment" required></textarea>
-          <button type="submit">Post comment</button>
-        </form>
-        <div class="comment-list" id="comment-list" aria-live="polite"></div>
-      </section>
     </main>
   </div>
-  <script>
-    (() => {
-      const storageKey = 'the-music-crossword-comments';
-      const form = document.getElementById('comment-form');
-      const list = document.getElementById('comment-list');
-      const count = document.getElementById('comment-count');
-      let comments = [];
-      try { comments = JSON.parse(localStorage.getItem(storageKey) || '[]'); } catch { comments = []; }
-      const render = () => {
-        list.replaceChildren();
-        count.textContent = comments.length ? `${comments.length} ${comments.length === 1 ? 'comment' : 'comments'}` : 'Join the conversation';
-        if (!comments.length) {
-          const empty = document.createElement('p'); empty.className = 'empty'; list.append(empty); return;
-        }
-        [...comments].reverse().forEach((item) => {
-          const article = document.createElement('article'); article.className = 'comment';
-          const meta = document.createElement('div'); meta.className = 'comment-meta';
-          const name = document.createElement('span'); name.className = 'comment-name'; name.textContent = item.name;
-          const date = document.createElement('time'); date.className = 'comment-date'; date.dateTime = item.date; date.textContent = new Date(item.date).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
-          const message = document.createElement('p'); message.className = 'comment-text'; message.textContent = item.message;
-          meta.append(name, date); article.append(meta, message); list.append(article);
-        });
-      };
-      form.addEventListener('submit', (event) => {
-        event.preventDefault();
-        const name = document.getElementById('comment-name').value.trim();
-        const message = document.getElementById('comment-message').value.trim();
-        if (!name || !message) return;
-        comments.push({ name, message, date: new Date().toISOString() });
-        try { localStorage.setItem(storageKey, JSON.stringify(comments)); } catch {}
-        form.reset(); render();
-      });
-      render();
-    })();
-  </script>
 </body>
 </html>
